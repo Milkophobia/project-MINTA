@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeLife Recovery App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 40px;
+      font-size: 2.5em;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #00ffcc;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00ccaa;
+    }
+
+    .log {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 15px;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<header>MeLife Recovery App</header>
+<p>Recover your favorite contestants instantly!</p>
+
+<div class="container">
+  <div class="card">
+    <h2>Recover Object</h2>
+    <p>Bring a contestant back to life.</p>
+    <button onclick="recover()">Recover</button>
+  </div>
+
+  <div class="card">
+    <h2>Delete Object</h2>
+    <p>Send them back to the void.</p>
+    <button onclick="deleteObj()">Delete</button>
+  </div>
+
+  <div class="card">
+    <h2>Mass Recovery</h2>
+    <p>Recover everyone at once.</p>
+    <button onclick="massRecover()">Mass Recover</button>
+  </div>
+</div>
+
+<div class="log" id="log">
+  <strong>System Log:</strong><br>
+</div>
+
+<script>
+  function logMessage(msg) {
+    const log = document.getElementById('log');
+    log.innerHTML += msg + "<br>";
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function recover() {
+    logMessage("✔ Object successfully recovered!");
+  }
+
+  function deleteObj() {
+    logMessage("✖ Object deleted.");
+  }
+
+  function massRecover() {
+    logMessage("⚡ All objects have been recovered!");
+  }
+</script>
+
+</body>
+</html>
